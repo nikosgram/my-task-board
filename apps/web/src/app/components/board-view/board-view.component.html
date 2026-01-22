@@ -1,0 +1,72 @@
+<ng-container *ngIf="!loading; else loadingState">
+  <ng-container *ngIf="board; else emptyState">
+    <div class="board-content">
+      <header class="board-header">
+        <div>
+          <h1>{{ board.name }}</h1>
+          <p>{{ board.description }}</p>
+        </div>
+        <div class="header-actions">
+          <button class="outline" (click)="toggleBoardEdit()">
+            {{ editingBoard ? 'Close' : 'Edit board' }}
+          </button>
+          <button
+            class="primary"
+            *ngIf="(user$ | async)?.defaultBoardId !== board.id"
+            (click)="setDefaultBoard()"
+          >
+            Set as default
+          </button>
+        </div>
+      </header>
+
+      <section class="board-edit" *ngIf="editingBoard">
+        <div class="field">
+          <label>Board name</label>
+          <input type="text" [formControl]="nameControl" />
+        </div>
+        <div class="field">
+          <label>Board description</label>
+          <input type="text" [formControl]="descriptionControl" />
+        </div>
+        <button class="primary" (click)="saveBoard()">Save changes</button>
+      </section>
+
+      <section class="columns" cdkDropListGroup>
+        <app-task-column
+          *ngFor="let column of columns"
+          [label]="column.label"
+          [status]="column.status"
+          [tone]="column.tone"
+          [tasks]="columnTasks[column.status]"
+          [allColumns]="columnTasks"
+          (tasksChanged)="mergeColumns()"
+          (taskSelected)="openTask($event)"
+        />
+      </section>
+
+      <button class="primary" (click)="addTask()">+ Add new task</button>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-template #loadingState>
+  <div class="loading">Loading board...</div>
+</ng-template>
+
+<ng-template #emptyState>
+  <div class="empty">Select or create a board to get started.</div>
+</ng-template>
+
+<app-task-modal
+  *ngIf="selectedTask"
+  [task]="selectedTask"
+  [titleControl]="taskTitleControl"
+  [descriptionControl]="taskDescriptionControl"
+  [statusControl]="taskStatusControl"
+  [iconControl]="taskIconControl"
+  [icons]="icons"
+  (close)="closeTask()"
+  (deleted)="handleTaskDeleted($event)"
+  (saved)="handleTaskSaved($event)"
+/>

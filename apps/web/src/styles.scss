@@ -1,1 +1,108 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #1b1428;
+  --secondary-color: #1a1124;
+  --background-color: #faf9fb;
+  --text-color: #1a1124;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: 'wdth' 100;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+
+  &.primary {
+    border: none;
+    background: var(--primary-color);
+    color: var(--background-color);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(27, 20, 40, 0.3);
+    }
+  }
+
+  &.outline {
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    background: transparent;
+    color: inherit;
+
+    &:hover:not(:disabled) {
+      border-color: var(--text-color);
+      box-shadow: 0 0 0 3px rgba(162, 117, 210, 0.2);
+    }
+  }
+
+  &.ghost {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background-color: var(--background-color);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.85rem;
+    color: #5b4b6a;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid #e4dcef;
+    background: var(--background-color);
+    font-size: 0.95rem;
+    outline: none;
+    transition:
+      border 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: var(--text-color);
+      box-shadow: 0 0 0 3px rgba(162, 117, 210, 0.2);
+    }
+  }
+}

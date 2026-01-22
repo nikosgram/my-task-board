@@ -1,0 +1,68 @@
+.board-content {
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 45rem;
+  margin: 0 auto;
+
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-start;
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 0.4rem 0 0;
+      color: #6a6173;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+
+      @media (max-width: 720px) {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 720px) {
+      flex-direction: column;
+    }
+  }
+
+  .board-edit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1.2rem;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 25px rgba(30, 20, 40, 0.08);
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .loading,
+  .empty {
+    padding: 3rem;
+    text-align: center;
+    color: #6a6173;
+  }
+
+  @media (max-width: 720px) {
+    padding: 2rem;
+  }
+}

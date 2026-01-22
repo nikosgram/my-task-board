@@ -1,0 +1,87 @@
+<div class="modal">
+  <div class="modal-card">
+    <header>
+      <h2>Edit task</h2>
+      <button class="ghost" (click)="close.emit()">✕</button>
+    </header>
+
+    <div class="field">
+      <label>Task name</label>
+      <input type="text" [formControl]="titleControl" />
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea rows="3" [formControl]="descriptionControl"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Icon</label>
+      <div class="icon-grid">
+        <button
+          *ngFor="let icon of icons"
+          type="button"
+          [class.active]="iconControl.value === icon"
+          (click)="iconControl.setValue(icon)"
+        >
+          {{ icon }}
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <div class="statuses">
+        <button
+          type="button"
+          class="status-button"
+          [class.active]="statusControl.value === 'TODO'"
+          (click)="setStatus('TODO')"
+        >
+          <span class="status-icon todo">✓</span>
+          <span class="status-label">To Do</span>
+          <span class="status-check">✓</span>
+        </button>
+        <button
+          type="button"
+          class="status-button"
+          [class.active]="statusControl.value === 'IN_PROGRESS'"
+          (click)="setStatus('IN_PROGRESS')"
+        >
+          <span class="status-icon progress">⏳</span>
+          <span class="status-label">In Progress</span>
+          <span class="status-check">✓</span>
+        </button>
+        <button
+          type="button"
+          class="status-button"
+          [class.active]="statusControl.value === 'COMPLETED'"
+          (click)="setStatus('COMPLETED')"
+        >
+          <span class="status-icon done">✓</span>
+          <span class="status-label">Completed</span>
+          <span class="status-check">✓</span>
+        </button>
+        <button
+          type="button"
+          class="status-button"
+          [class.active]="statusControl.value === 'WONT_DO'"
+          (click)="setStatus('WONT_DO')"
+        >
+          <span class="status-icon cancel">✕</span>
+          <span class="status-label">Won't do</span>
+          <span class="status-check">✓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="outline" (click)="delete()" [disabled]="deleting">
+        Delete
+      </button>
+      <button class="primary" (click)="save()" [disabled]="saving">
+        Save changes
+      </button>
+    </div>
+  </div>
+</div>

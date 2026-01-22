@@ -1,0 +1,20 @@
+<section
+  class="column"
+  [ngClass]="tone"
+  cdkDropList
+  [cdkDropListData]="tasks"
+  (cdkDropListDropped)="onDrop($event)"
+>
+  <header>
+    <h3>{{ label }}</h3>
+    <span>{{ tasks.length }}</span>
+  </header>
+
+  <div class="task-list">
+    <app-task-card
+      *ngFor="let task of tasks"
+      [task]="task"
+      (select)="taskSelected.emit($event)"
+    />
+  </div>
+</section>

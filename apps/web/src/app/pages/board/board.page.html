@@ -1,0 +1,38 @@
+<div class="board-shell">
+  <aside class="sidebar">
+    <div class="board-list">
+      <h4>Your boards</h4>
+      <button
+        *ngFor="let board of boards"
+        (click)="openBoard(board.id)"
+        [class.active]="board.id === activeBoardId"
+      >
+        <span>{{ board.name }}</span>
+        <span
+          class="default"
+          *ngIf="board.id === (authService.user$ | async)?.defaultBoardId"
+        >
+          Default
+        </span>
+      </button>
+    </div>
+
+    <div class="board-create">
+      <div class="field">
+        <label>Board Name</label>
+        <input
+          type="text"
+          placeholder="New board name"
+          [(ngModel)]="addBoardName"
+        />
+      </div>
+      <button class="primary" (click)="addBoard()">Create board</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="outline" (click)="signOut()">Sign out</button>
+    </div>
+  </aside>
+
+  <app-board-view [boardId]="activeBoardId" (boardChanged)="loadBoards()" />
+</div>

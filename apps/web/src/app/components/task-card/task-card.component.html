@@ -1,0 +1,7 @@
+<article class="task" cdkDrag (click)="select.emit(task)">
+  <div class="task-icon">{{ task.icon }}</div>
+  <div>
+    <h4>{{ task.title }}</h4>
+    <p>{{ task.description }}</p>
+  </div>
+</article>

@@ -1,0 +1,52 @@
+<div class="panel-card">
+  <div class="panel-header">
+    <h2>{{ isSignup ? 'Create your account' : 'Welcome back' }}</h2>
+    <p>
+      {{ isSignup ? 'Start a new board in seconds.' : 'Sign in to continue your
+      boards.' }}
+    </p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="panel-form">
+    <div class="field" *ngIf="isSignup">
+      <label for="name">Name</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Alex Doe"
+      />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+      />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Minimum 8 characters"
+      />
+    </div>
+
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <button class="primary" type="submit" [disabled]="isLoading">
+      {{ isSignup ? 'Create account' : 'Sign in' }}
+    </button>
+  </form>
+
+  <button class="ghost" type="button" (click)="toggleMode()">
+    {{ isSignup ? 'Already have an account? Sign in' : "Don't have an account?
+    Sign up" }}
+  </button>
+</div>

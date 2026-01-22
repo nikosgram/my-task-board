@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taskboard
+      POSTGRES_PASSWORD: taskboard
+      POSTGRES_DB: taskboard
+    ports:
+      - '5432:5432'
+    volumes:
+      - taskboard-db:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://taskboard:taskboard@db:5432/taskboard
+      JWT_ACCESS_SECRET: taskboard_access_secret
+      JWT_REFRESH_SECRET: taskboard_refresh_secret
+      PORT: 3000
+    depends_on:
+      - db
+    ports:
+      - '3000:3000'
+
+volumes:
+  taskboard-db:
